@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MuZicBit · Reproductor de música para Android</title>
+<meta name="description" content="MuZicBit: reproductor de música offline para Android. Descarga el APK.">
+<meta property="og:title" content="MuZicBit">
+<meta property="og:description" content="Reproductor de música offline para Android. Descarga el APK.">
+<meta property="og:type" content="website">
+<style>
+:root{--bg:#0c1311;--panel:#121c19;--panel2:#18251f;--ink:#e3eee9;--mute:#8aa098;--line:#233630;--acc:#2dd4bf;--ai:#032019;--r:12px}
+[data-theme=light]{--bg:#eef3f1;--panel:#fbfdfc;--panel2:#e5eeea;--ink:#13211d;--mute:#587068;--line:#cbd9d3;--acc:#0b7d6e;--ai:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{font-weight:700;font-size:1.3rem;letter-spacing:-.02em}.logo b{color:var(--acc)}
+.btn{font:inherit;font-weight:600;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:.6rem 1.1rem;min-height:2.75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;transition:border-color .15s,transform .1s}
+.btn:hover{border-color:var(--acc)}.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--acc);color:var(--ai);border-color:var(--acc)}
+.btn.big{font-size:1.1rem;padding:.85rem 1.6rem}
+.btn[aria-disabled=true]{opacity:.5;pointer-events:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 2rem;display:grid;gap:1.2rem}
+.hero{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:1.6rem 1.2rem;text-align:center;display:grid;gap:.7rem;justify-items:center}
+.app-icon{width:5rem;height:5rem;border-radius:22px;background:var(--acc);color:var(--ai);display:grid;place-items:center;font-size:2.4rem;box-shadow:0 8px 24px #0006}
+h1{margin:0;font-size:2rem;letter-spacing:-.02em}h2{margin:0 0 .6rem;font-size:1.2rem}
+.mute{color:var(--mute)}.meta{font-size:.85rem;color:var(--mute);min-height:1.3em;margin:0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem}
+ul,ol{margin:0;padding-left:1.2rem}li{margin:.25rem 0}
+.feats{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem}
+.feats li{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:.55rem .75rem;margin:0}
+code,.hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;overflow-wrap:anywhere}
+.hash{display:block;margin-top:.5rem;background:var(--panel2);padding:.5rem;border-radius:8px}
+footer{text-align:center;color:var(--mute);font-size:.85rem;padding:1rem}
+</style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("nx-theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+</head>
+<body>
+<header class="top"><span class="logo">MuZic<b>Bit</b></span><button class="btn" id="theme" type="button" aria-label="Cambiar tema">◐</button></header>
+<main>
+  <section class="hero">
+    <div class="app-icon" aria-hidden="true">🎧</div>
+    <h1>MuZicBit</h1>
+    <p class="mute" style="margin:0">Reproductor de música offline para Android.</p>
+    <div class="row">
+      <a class="btn primary big" id="apk" href="../MuZicBit.apk" download>⬇ Descargar APK</a>
+    </div>
+    <p class="meta" id="meta"></p>
+  </section>
+
+  <section class="card">
+    <h2>Qué incluye</h2>
+    <ul class="feats" id="feats"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Cómo instalar</h2>
+    <ol>
+      <li>Descarga el APK con el botón de arriba.</li>
+      <li>Ábrelo desde la notificación de descarga o desde la app Archivos.</li>
+      <li>Si Android lo pide, permite instalar apps desde tu navegador o gestor de archivos.</li>
+      <li>Pulsa Instalar y abre MuZicBit.</li>
+    </ol>
+    <p class="mute" style="margin:.7rem 0 0">Descarga el APK solo desde esta página. Para actualizar, instala la versión nueva encima de la anterior.</p>
+  </section>
+
+  <section class="card">
+    <h2>Verifica tu descarga</h2>
+    <p class="mute" style="margin-top:0">Calcula la huella SHA-256 del APK publicado para comprobar que tu copia es idéntica.</p>
+    <button class="btn" id="hashBtn" type="button">Calcular SHA-256</button>
+    <code class="hash" id="hash" hidden></code>
+  </section>
+
+</main>
+<footer>Maked by: Zephyr</footer>
+<script>
+/* ---- Configuración (edita aquí) ---- */
+const APK = "../MuZicBit.apk";            // raíz del repositorio
+const FEATURES = ["Reproduce tus archivos locales, sin conexión", "Ecualizador con preconfiguraciones", "Letras personalizables", "Terminal propia con scripts .zx", "Temas claro, oscuro y negro AMOLED"];
+/* ------------------------------------ */
+const $ = id => document.getElementById(id);
+$("apk").href = APK;
+FEATURES.forEach(f => { const li = document.createElement("li"); li.textContent = f; $("feats").append(li); });
+$("theme").onclick = () => {
+  const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = n; try { localStorage.setItem("nx-theme", n); } catch {}
+};
+const size = b => { const u = ["B", "KB", "MB", "GB"]; let i = 0, n = b; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(1) : n) + " " + u[i]; };
+(async () => {
+  try {
+    const r = await fetch(APK, { method: "HEAD", cache: "no-cache" });
+    if (r.status === 404) { $("apk").setAttribute("aria-disabled", "true"); $("apk").removeAttribute("href"); $("meta").textContent = "El APK todavía no está publicado."; return; }
+    const parts = ["Android"], len = +r.headers.get("content-length"), lm = r.headers.get("last-modified");
+    if (len) parts.push(size(len));
+    if (lm && !isNaN(new Date(lm))) parts.push("Actualizado: " + new Date(lm).toLocaleDateString("es", { year: "numeric", month: "short", day: "numeric" }));
+    $("meta").textContent = parts.join(" · ");
+  } catch { $("meta").textContent = "Android"; }
+})();
+$("hashBtn").onclick = async () => {
+  const out = $("hash"); out.hidden = false; out.textContent = "Calculando…";
+  try {
+    const buf = await (await fetch(APK, { cache: "no-cache" })).arrayBuffer();
+    const d = await crypto.subtle.digest("SHA-256", buf);
+    out.textContent = [...new Uint8Array(d)].map(x => x.toString(16).padStart(2, "0")).join("");
+  } catch { out.textContent = "No se pudo calcular (el APK no está disponible o el navegador lo bloqueó)."; }
+};
+</script>
+</body>
+</html>
