@@ -1,0 +1,11 @@
+{
+  "versionCode": 53,
+  "versionName": "1.1.2",
+  "apkUrl": "https://musicfile.site/MuZicBit.apk",
+  "pageUrl": "https://musicfile.site/MuZicBit/",
+  "sha256": "pega-aquí-el-sha256-del-apk",
+  "sizeBytes": 12345678,
+  "minSupportedVersionCode": 1,
+  "releasedAt": "2026-12-06",
+  "releaseNotes": "Mejoras y correcciones."
+}
