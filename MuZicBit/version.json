@@ -1,9 +1,9 @@
 {
-  "versionCode": 53,
-  "versionName": "1.1.2",
+  "versionCode": 54,
+  "versionName": "1.1.3",
   "apkUrl": "https://musicfile.site/MuZicBit.apk",
   "pageUrl": "https://musicfile.site/MuZicBit/",
-  "sha256": "7539cf5bb28b79ca227249825c0ba282b5b1e17f42882abed78aa8749d6fc58a",
+  "sha256": "1ad3d9cf81f942d8221600ba0e90b895eecef800806d4789cdd27da3dd03f916",
   "sizeBytes": 12345678,
   "minSupportedVersionCode": 1.1.2,
   "releasedAt": "2026-12-06",
